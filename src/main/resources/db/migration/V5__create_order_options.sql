@@ -1,0 +1,30 @@
+CREATE TABLE payment_methods (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name VARCHAR(50) NOT NULL UNIQUE
+);
+
+CREATE TABLE order_types (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name VARCHAR(50) NOT NULL UNIQUE
+);
+
+CREATE TABLE order_statuses (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name VARCHAR(50) NOT NULL UNIQUE
+);
+
+INSERT INTO payment_methods (name) VALUES
+    ('CASH'),
+    ('CARD');
+
+INSERT INTO order_types (name) VALUES
+    ('DINE_IN'),
+    ('TAKEAWAY'),
+    ('DELIVERY');
+
+INSERT INTO order_statuses (name) VALUES
+    ('PENDING'),
+    ('PREPARING'),
+    ('READY'),
+    ('DELIVERED'),
+    ('CANCELLED');
