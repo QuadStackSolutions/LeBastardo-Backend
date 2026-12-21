@@ -24,6 +24,7 @@ CREATE TABLE orders (
 );
 
 CREATE INDEX idx_orders_table_id ON orders(table_id);
-CREATE INDEX idx_orders_status_id ON orders(status_id);
+CREATE INDEX idx_orders_status_created_at ON orders(status_id, created_at);
+CREATE INDEX idx_orders_created_at ON orders(created_at);
 CREATE INDEX idx_orders_order_type_id ON orders(order_type_id);
 CREATE INDEX idx_orders_payment_method_id ON orders(payment_method_id);

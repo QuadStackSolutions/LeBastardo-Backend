@@ -15,8 +15,6 @@ CREATE TABLE tables (
         CHECK (diners > 0)
 );
 
-CREATE INDEX idx_tables_status_id ON tables(table_status_id);
-
 INSERT INTO tables_status (name) VALUES
     ('AVAILABLE'),
     ('OCCUPIED'),
