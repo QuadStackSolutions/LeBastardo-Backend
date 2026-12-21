@@ -13,5 +13,3 @@ CREATE TABLE product_sizes (
     CONSTRAINT chk_product_sizes_price
         CHECK (price >= 0)
 );
-
-CREATE INDEX idx_product_sizes_product_id ON product_sizes(product_id);
