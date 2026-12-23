@@ -4,6 +4,6 @@ public record CategoryResponseDTO(
         Integer id,
         String name,
         String imageUrl,
-        Boolean status) {
+        boolean status) {
 
 }
