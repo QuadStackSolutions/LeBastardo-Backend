@@ -21,6 +21,6 @@ public class ProductController {
 
     @GetMapping
     public ResponseEntity<List<ProductDTOResponse>> findAll() {
-        return ResponseEntity.ok(productService.findAll());
+        return ResponseEntity.ok(productService.findAllActive());
     }
 }

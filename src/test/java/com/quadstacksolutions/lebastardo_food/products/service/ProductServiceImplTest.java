@@ -35,7 +35,7 @@ class ProductServiceImplTest {
         when(productMapper.toDto(firstEntity)).thenReturn(firstResponse);
         when(productMapper.toDto(secondEntity)).thenReturn(secondResponse);
 
-        assertEquals(List.of(firstResponse, secondResponse), productService.findAll());
+        assertEquals(List.of(firstResponse, secondResponse), productService.findAllActive());
 
         verify(productRepository).findAllByStatusTrue(nameAscending);
         verify(productMapper).toDto(firstEntity);
@@ -51,7 +51,7 @@ class ProductServiceImplTest {
         when(productRepository.findAllByStatusTrue(Sort.by("name").ascending()))
                 .thenReturn(List.of());
 
-        assertEquals(List.of(), productService.findAll());
+        assertEquals(List.of(), productService.findAllActive());
 
         verify(productRepository).findAllByStatusTrue(Sort.by("name").ascending());
         verifyNoInteractions(productMapper);

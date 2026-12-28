@@ -5,5 +5,5 @@ import java.util.List;
 import com.quadstacksolutions.lebastardo_food.products.dto.ProductDTOResponse;
 
 public interface ProductService {
-    List<ProductDTOResponse> findAll();
+    List<ProductDTOResponse> findAllActive();
 }

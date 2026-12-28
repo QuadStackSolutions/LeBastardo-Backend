@@ -23,7 +23,7 @@ public class ProductServiceImpl implements ProductService{
 
     @Override
     @Transactional(readOnly = true)
-    public List<ProductDTOResponse> findAll() {
+    public List<ProductDTOResponse> findAllActive() {
         return productRepository.findAllByStatusTrue(Sort.by("name").ascending())
             .stream()
             .map(productMapper::toDto)
